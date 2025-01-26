@@ -175,7 +175,7 @@ Data packet-related code
     self.DEFAULT_ALL = ("all", "system")
     ```
 
-    Details can be found in: [[websocket.md](https://chatgpt.com/c/websocket.md)](./websocket.md).
+    Details can be found in: [Packet Format](https://github.com/zhongbai2333/ConnectCore/wiki/Develop#packet-format).
 
 2. **DataPacket.get_data_packet**
 
