@@ -81,7 +81,7 @@
 
 Server-side key-related interfaces
 
-1. **analyze_password**
+1. ### **analyze_password**
 
     Analyzes the initialization key.
 
@@ -102,7 +102,7 @@ Server-side key-related interfaces
     """
     ```
 
-2. **get_password**
+2. ### **get_password**
 
     Retrieves the initialization key.
 
@@ -118,7 +118,7 @@ Server-side key-related interfaces
     """
     ```
 
-3. **get_register_password**
+3. ### **get_register_password**
 
     Retrieves the initialization temporary key.
 
@@ -140,7 +140,7 @@ Server-side key-related interfaces
 
 Data packet-related code
 
-1. **Class** **DataPacket**
+1. ### **Class** **DataPacket**
 
     Data packet class containing packet type and content.
 
@@ -177,7 +177,7 @@ Data packet-related code
 
     Details can be found in: [Packet Format](https://github.com/zhongbai2333/ConnectCore/wiki/Develop#packet-format).
 
-2. **DataPacket.get_data_packet**
+2. ### **DataPacket.get_data_packet**
 
     Gets the data packet format.
 
@@ -206,7 +206,7 @@ Data packet-related code
         """
     ```
 
-3. **DataPacket.get_history_packet**
+3. ### **DataPacket.get_history_packet**
 
     Gets historical data packets.
 
@@ -229,7 +229,7 @@ Data packet-related code
         """
     ```
 
-4. **DataPacket.add_recv_packet**
+4. ### **DataPacket.add_recv_packet**
 
     Adds received data packets.
 
@@ -248,7 +248,7 @@ Data packet-related code
         """
     ```
 
-5. **DataPacket.del_server_id**
+5. ### **DataPacket.del_server_id**
 
     Deletes data packets for a specified server ID.
 
@@ -265,7 +265,7 @@ Data packet-related code
         """
     ```
 
-6. **DataPacket.get_file_hash**
+6. ### **DataPacket.get_file_hash**
 
     Gets the hash value of a specified file. Default uses 'sha256' algorithm.
 
@@ -290,7 +290,7 @@ Data packet-related code
         """
     ```
 
-7. **DataPacket.verify_file_hash**
+7. ### **DataPacket.verify_file_hash**
 
     Verifies whether the hash value of a specified file matches the expected hash. Default uses 'sha256' algorithm.
 
@@ -317,7 +317,7 @@ Data packet-related code
         """
     ```
 
-8. **DataPacket.generate_md5_checksum**
+8. ### **DataPacket.generate_md5_checksum**
 
     Verifies the MD5 checksum of a file.
 
@@ -340,7 +340,7 @@ Data packet-related code
         """
     ```
 
-9. **DataPacket.verify_md5_checksum**
+9. ### **DataPacket.verify_md5_checksum**
 
     Verifies whether the data matches a given MD5 checksum.
 
@@ -371,11 +371,11 @@ Data packet-related code
 
 Controller interface module
 
-1. **Class** **ControlInterface**
+1. ### **Class** **ControlInterface**
 
     Controller interface class
 
-2. **ControlInterface.get_config**
+2. ### **ControlInterface.get_config**
 
     Gets the configuration file.
 
@@ -398,7 +398,7 @@ Controller interface module
         """
     ```
 
-3. **ControlInterface.save_config**
+3. ### **ControlInterface.save_config**
 
     Saves the configuration file.
 
@@ -417,7 +417,7 @@ Controller interface module
         """
     ```
 
-4. **ControlInterface.translate**
+4. ### **ControlInterface.translate**
 
     Get a translation item
 
@@ -442,7 +442,7 @@ Controller interface module
         """
     ```
 
-5. **ControlInterface.tr**
+5. ### **ControlInterface.tr**
 
     Get a translation item | Alias for `translate` function
 
@@ -467,7 +467,7 @@ Controller interface module
         """
     ```
 
-6. **ControlInterface.info**
+6. ### **ControlInterface.info**
 
     Output INFO level log message
 
@@ -484,7 +484,7 @@ Controller interface module
         """
     ```
 
-7. **ControlInterface.warn**
+7. ### **ControlInterface.warn**
 
     Output WARN level log message
 
@@ -501,7 +501,7 @@ Controller interface module
         """
     ```
 
-8. **ControlInterface.error**
+8. ### **ControlInterface.error**
 
     Output ERROR level log message
 
@@ -518,7 +518,7 @@ Controller interface module
         """
     ```
 
-9. **ControlInterface.debug**
+9. ### **ControlInterface.debug**
 
     Output DEBUG level log message
 
@@ -535,7 +535,7 @@ Controller interface module
         """
     ```
 
-10. **ControlInterface.is_server**
+10. ### **ControlInterface.is_server**
 
     Check if it's a server
 
@@ -552,7 +552,7 @@ Controller interface module
         """
     ```
 
-11. `Class` **PluginControlInterface**
+11. ### `Class` **PluginControlInterface**
 
     Plugin control interface
 
@@ -578,7 +578,7 @@ Controller interface module
             super().__init__()
     ```
 
-12. **PluginControlInterface.send_data**
+12. ### **PluginControlInterface.send_data**
 
     Send a message to the specified server.
 
@@ -600,7 +600,7 @@ Controller interface module
         pass
     ```
 
-13. **PluginControlInterface.send_file**
+13. ### **PluginControlInterface.send_file**
 
     Send a file to the specified server.
 
@@ -623,7 +623,7 @@ Controller interface module
         """
     ```
 
-14. **PluginControlInterface.get_server_id**
+14. ### **PluginControlInterface.get_server_id**
 
     Get the server ID of the client.
 
@@ -640,7 +640,7 @@ Controller interface module
         """
     ```
 
-15. **PluginControlInterface.get_history_packet**
+15. ### **PluginControlInterface.get_history_packet**
 
     Get historical data packets.
 
@@ -671,7 +671,7 @@ Controller interface module
 
 MCDR plugin API.
 
-1. **get_plugin_control_interface**
+1. ### **get_plugin_control_interface**
 
     Get the plugin control interface.
 
@@ -706,7 +706,7 @@ MCDR plugin API.
 
 Control plugin API.
 
-1. **unload_plugin**
+1. ### **unload_plugin**
 
     Unload a plugin.
 
@@ -723,7 +723,7 @@ Control plugin API.
         """
     ```
 
-2. **reload_plugin**
+2. ### **reload_plugin**
 
     Reload a plugin.
 
@@ -740,7 +740,7 @@ Control plugin API.
         """
     ```
 
-3. **get_plugins**
+3. ### **get_plugins**
 
     Get the list of plugins.
 
@@ -764,7 +764,7 @@ Control plugin API.
 
 RSA encryption module.
 
-1. **rsa_encrypt**
+1. ### **rsa_encrypt**
 
     Encrypt data using RSA.
 
@@ -793,7 +793,7 @@ RSA encryption module.
         """
     ```
 
-2. **aes_decrypt**
+2. ### **aes_decrypt**
 
     Decrypt data using RSA.
 
@@ -830,7 +830,7 @@ RSA encryption module.
 
 Utility tools.
 
-1. **new_thread**
+1. ### **new_thread**
 
     Start a new thread to run the decorated function, supporting both class methods and normal functions.
 
@@ -841,7 +841,7 @@ Utility tools.
         """
     ```
 
-2. **auto_trigger**
+2. ### **auto_trigger**
 
    Starts a new thread to run the decorated function at regular intervals, supporting both class methods and regular functions.
 
@@ -853,7 +853,7 @@ Utility tools.
        """
    ```
 
-3. **restart_program**
+3. ### **restart_program**
 
    Restarts the program by re-running the current script using the current Python interpreter.
 
@@ -864,7 +864,7 @@ Utility tools.
        """
    ```
 
-4. **check_file_exists**
+4. ### **check_file_exists**
 
    Checks if a specific file exists in the directory.
 
@@ -887,7 +887,7 @@ Utility tools.
        """
    ```
 
-5. **append_to_path**
+5. ### **append_to_path**
 
    If the given path is a directory, appends the filename to that path.
 
@@ -908,7 +908,7 @@ Utility tools.
        """
    ```
 
-6. **encode_base64**
+6. ### **encode_base64**
 
    Encodes the input data in Base64.
 
@@ -929,7 +929,7 @@ Utility tools.
        """
    ```
 
-7. **decode_base64**
+7. ### **decode_base64**
 
    Decodes the Base64-encoded data.
 
@@ -950,7 +950,7 @@ Utility tools.
        """
    ```
 
-8. **get_all_internal_ips**
+8. ### **get_all_internal_ips**
 
    Retrieves all internal IP addresses from the network interfaces.
 
@@ -965,7 +965,7 @@ Utility tools.
        """
    ```
 
-9. **get_external_ip**
+9. ### **get_external_ip**
 
    Retrieves the public IP address.
 
