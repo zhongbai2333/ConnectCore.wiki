@@ -69,3 +69,913 @@
 ## Packet Flow
 
 ![Registration and Login Flow](https://github.com/zhongbai2333/ConnectCore/blob/master/doc/img/Register%26Login.png "Registration and Login Flow")
+
+
+***
+
+# API
+
+## Account
+
+`connect_core.api.account`
+
+Server-side key-related interfaces
+
+1. **analyze_password**
+
+    Analyzes the initialization key.
+
+    **Args:**
+    >key (str): The key
+
+    **Returns:**
+    >dict: Initialization dictionary
+
+    ```python
+    def analyze_password(key: str) -> dict:
+    """
+    Analyzes the initialization key.
+
+    Args:
+        key (str): The key
+    :return: Initialization dictionary
+    """
+    ```
+
+2. **get_password**
+
+    Retrieves the initialization key.
+
+    **Returns:**
+    >str: The key string
+
+    ```python
+    def get_password() -> str:
+    """
+    Retrieves the initialization key.
+
+    :return str: The key string
+    """
+    ```
+
+3. **get_register_password**
+
+    Retrieves the initialization temporary key.
+
+    **Returns:**
+    >str: The key string
+
+    ```python
+    def get_register_password() -> str:
+    """
+    Retrieves the initialization temporary key.
+
+    :return: The key string
+    """
+    ```
+
+## Data Packet
+
+`connect_core.api.data_packet`
+
+Data packet-related code
+
+1. **Class** **DataPacket**
+
+    Data packet class containing packet type and content.
+
+    Predefined types and content:
+
+    ```python
+    self.TYPE_TEST_CONNECT = (-1, 0)
+    self.TYPE_PING = (0, 1)
+    self.TYPE_PONG = (0, 2)
+    self.TYPE_CONTROL_STOP = (1, 0)
+    self.TYPE_CONTROL_RELOAD = (1, 1)
+    self.TYPE_CONTROL_MAINTENANCE = (1, 2)
+    self.TYPE_CONTROL_RESUME = (1, 3)
+    self.TYPE_REGISTER = (2, 0)
+    self.TYPE_REGISTERED = (2, 1)
+    self.TYPE_REGISTER_ERROR = (2, 2)
+    self.TYPE_LOGIN = (3, 0)
+    self.TYPE_LOGINED = (3, 1)
+    self.TYPE_NEW_LOGIN = (3, 2)
+    self.TYPE_DEL_LOGIN = (3, 3)
+    self.TYPE_LOGIN_ERROR = (3, 4)
+    self.TYPE_DATA_SEND = (4, 0)
+    self.TYPE_DATA_SENDOK = (4, 1)
+    self.TYPE_DATA_ERROR = (4, 2)
+    self.TYPE_FILE_SEND = (5, 0)
+    self.TYPE_FILE_SENDING = (5, 1)
+    self.TYPE_FILE_SENDOK = (5, 2)
+    self.TYPE_FILE_ERROR = (5, 3)
+
+    self.DEFAULT_TO_FROM = ("-----", "-----")
+    self.DEFAULT_SERVER = ("-----", "system")
+    self.DEFAULT_ALL = ("all", "system")
+    ```
+
+    Details can be found in: [[websocket.md](https://chatgpt.com/c/websocket.md)](./websocket.md).
+
+2. **DataPacket.get_data_packet**
+
+    Gets the data packet format.
+
+    **Args:**
+    >Type (tuple): The packet type and status  
+    >ToInfo (tuple): Target information of the packet  
+    >FromInfo (tuple): Source information of the packet  
+    >Data (any): Data content
+
+    **Returns:**
+    >dict: Data packet dictionary
+
+    ```python
+    def get_data_packet(
+        self, Type: tuple, ToInfo: tuple, FromInfo: tuple, Data: any
+    ) -> dict:
+        """
+        Gets the data packet format.
+
+        Args:
+            Type (tuple): The packet type and status
+            ToInfo (tuple): Target information of the packet
+            FromInfo (tuple): Source information of the packet
+            Data (any): Data content
+        :return: Data packet dictionary
+        """
+    ```
+
+3. **DataPacket.get_history_packet**
+
+    Gets historical data packets.
+
+    **Args:**
+    >server_id (str): Server ID  
+    >old_sid (int): Old SID
+
+    **Returns:**
+    >list: Historical data packets
+
+    ```python
+    def get_history_packet(self, server_id: str, old_sid: int) -> list:
+        """
+        Gets historical data packets.
+
+        Args:
+            server_id (str): Server ID
+            old_sid (int): Old SID
+        :return: Historical data packets
+        """
+    ```
+
+4. **DataPacket.add_recv_packet**
+
+    Adds received data packets.
+
+    **Args:**
+    >server_id (str): Server ID  
+    >packet (dict): The data packet
+
+    ```python
+    def add_recv_packet(self, server_id: str, packet: dict) -> None:
+        """
+        Adds received data packets.
+
+        Args:
+            server_id (str): Server ID
+            packet (dict): The data packet
+        """
+    ```
+
+5. **DataPacket.del_server_id**
+
+    Deletes data packets for a specified server ID.
+
+    **Args:**
+    >server_id (str): Server ID
+
+    ```python
+    def del_server_id(self, server_id: str) -> None:
+        """
+        Deletes data packets for a specified server ID.
+
+        Args:
+            server_id (str): Server ID
+        """
+    ```
+
+6. **DataPacket.get_file_hash**
+
+    Gets the hash value of a specified file. Default uses 'sha256' algorithm.
+
+    **Args:**
+    >file_path (str): File path  
+    >algorithm (str): Hash algorithm, default is 'sha256'
+
+    **Returns:**
+    >str: File hash value, returns None if the file doesn't exist.
+
+    ```python
+    def get_file_hash(self, file_path, algorithm="sha256") -> str | None:
+        """
+        Gets the file hash value.
+
+        Args:
+            file_path (str): File path
+            algorithm (str): Hash algorithm, default is 'sha256'
+
+        Returns:
+            str: File hash value, returns None if the file doesn't exist.
+        """
+    ```
+
+7. **DataPacket.verify_file_hash**
+
+    Verifies whether the hash value of a specified file matches the expected hash. Default uses 'sha256' algorithm.
+
+    **Args:**
+    >file_path (str): File path  
+    >expected_hash (str): Expected hash value  
+    >algorithm (str): Hash algorithm, default is 'sha256'
+
+    **Returns:**
+    >bool: Returns True if the hash matches, otherwise returns False.
+
+    ```python
+    def verify_file_hash(self, file_path, expected_hash, algorithm="sha256") -> bool:
+        """
+        Verifies the file hash.
+
+        Args:
+            file_path (str): File path
+            expected_hash (str): Expected hash value
+            algorithm (str): Hash algorithm, default is 'sha256'
+
+        Returns:
+            bool: Returns True if the hash matches, otherwise returns False.
+        """
+    ```
+
+8. **DataPacket.generate_md5_checksum**
+
+    Verifies the MD5 checksum of a file.
+
+    **Args:**
+    >data (bytes): The data to checksum
+
+    **Returns:**
+    >str: MD5 checksum value
+
+    ```python
+    def generate_md5_checksum(self, data):
+        """
+        Verifies the MD5 checksum of the data.
+
+        Args:
+            data: The data to checksum
+
+        Returns:
+            str: MD5 checksum value
+        """
+    ```
+
+9. **DataPacket.verify_md5_checksum**
+
+    Verifies whether the data matches a given MD5 checksum.
+
+    **Args:**
+    >data (bytes): The data to check  
+    >checksum (str): The expected MD5 checksum
+
+    **Returns:**
+    >bool: Returns True if the checksum matches, otherwise returns False.
+
+    ```python
+    def verify_md5_checksum(self, data, checksum) -> bool:
+        """
+        Verifies if the data matches the given MD5 checksum.
+
+        Args:
+            data: The data to check.
+            checksum: The expected MD5 checksum.
+
+        Returns:
+            bool: True if the checksum matches, otherwise False.
+        """
+    ```
+
+## Interface
+
+`connect_core.api.interface`
+
+Controller interface module
+
+1. **Class** **ControlInterface**
+
+    Controller interface class
+
+2. **ControlInterface.get_config**
+
+    Gets the configuration file.
+
+    **Args:**
+    >config_path (str): Configuration file path, defaults to the plugin or server's default config path
+
+    **Returns:**
+    >dict: Configuration file dictionary
+
+    ```python
+    def get_config(self, config_path: str = None) -> dict:
+        """
+        Gets the configuration file.
+
+        Args:
+            config_path (str): Configuration file path, defaults to the plugin or server's default config path
+
+        Returns:
+            dict: Configuration file dictionary
+        """
+    ```
+
+3. **ControlInterface.save_config**
+
+    Saves the configuration file.
+
+    **Args:**
+    >config_data (dict): New configuration dictionary  
+    >config_path (str): Configuration file path, defaults to the plugin or server's default config path
+
+    ```python
+    def save_config(self, config_data: dict, config_path: str = None) -> None:
+        """
+        Saves the configuration file.
+
+        Args:
+            config_data (dict): New configuration dictionary
+            config_path (str): Configuration file path, defaults to the plugin or server's default config path
+        """
+    ```
+
+4. **ControlInterface.translate**
+
+    Get a translation item
+
+    **Args:**
+    >key (str): Translation file key  
+    >*args (tuple): Fields to insert
+
+    **Returns:**
+    >str: Translated text
+
+    ```python
+    def translate(self, key: str, *args) -> str:
+        """
+        Get a translation item.
+
+        Args:
+            key (str): Translation file key
+            *args (tuple): Fields to insert
+
+        Returns:
+            str: Translated text
+        """
+    ```
+
+5. **ControlInterface.tr**
+
+    Get a translation item | Alias for `translate` function
+
+    **Args:**
+    >key (str): Translation file key  
+    >*args (tuple): Fields to insert
+
+    **Returns:**
+    >str: Translated text
+
+    ```python
+    def tr(self, key: str, *args):
+        """
+        Get a translation item | Alias for `translate` function.
+
+        Args:
+            key (str): Translation file key
+            *args (tuple): Fields to insert
+
+        Returns:
+            str: Translated text
+        """
+    ```
+
+6. **ControlInterface.info**
+
+    Output INFO level log message
+
+    **Args:**
+    >msg (any): Log message content.
+
+    ```python
+    def info(self, msg: any):
+        """
+        Output INFO level log message.
+
+        Args:
+            msg (any): Log message content.
+        """
+    ```
+
+7. **ControlInterface.warn**
+
+    Output WARN level log message
+
+    **Args:**
+    >msg (any): Log message content.
+
+    ```python
+    def warn(self, msg: any):
+        """
+        Output WARN level log message.
+
+        Args:
+            msg (any): Log message content.
+        """
+    ```
+
+8. **ControlInterface.error**
+
+    Output ERROR level log message
+
+    **Args:**
+    >msg (any): Log message content.
+
+    ```python
+    def error(self, msg: any):
+        """
+        Output ERROR level log message.
+
+        Args:
+            msg (any): Log message content.
+        """
+    ```
+
+9. **ControlInterface.debug**
+
+    Output DEBUG level log message
+
+    **Args:**
+    >msg (any): Log message content.
+
+    ```python
+    def debug(self, msg: any):
+        """
+        Output DEBUG level log message.
+
+        Args:
+            msg (any): Log message content.
+        """
+    ```
+
+10. **ControlInterface.is_server**
+
+    Check if it's a server
+
+    **Returns:**
+    >bool: Yes/No
+
+    ```python
+    def is_server(self) -> bool:
+        """
+        Check if it's a server.
+
+        Returns:
+            bool: Yes/No
+        """
+    ```
+
+11. `Class` **PluginControlInterface**
+
+    Plugin control interface
+
+    **Args:**
+    >sid (str): Plugin ID  
+    >sinfo (dict): Plugin Info  
+    >self_path (str): The path to the plugin  
+    >config_path (str): The configuration file path
+
+    ```python
+    class PluginControlInterface(CoreControlInterface):
+        def __init__(self, sid: str, sinfo: dict, self_path: str, config_path: str):
+            """
+            Plugin control interface
+
+            Args:
+                sid (str): Plugin ID
+                sinfo (dict): Plugin Info
+                self_path (str): The path to the plugin
+                config_path (str): The configuration file path
+            """
+            # Import
+            super().__init__()
+    ```
+
+12. **PluginControlInterface.send_data**
+
+    Send a message to the specified server.
+
+    **Args:**
+    >server_id (str): The unique identifier of the target server  
+    >plugin_id (str): The unique identifier of the target server plugin  
+    >data (str): The data to send.
+
+    ```python
+    def send_data(self, server_id: str, plugin_id: str, data: dict):
+        """
+        Send a message to the specified server.
+
+        Args:
+            server_id (str): The unique identifier of the target server.
+            plugin_id (str): The unique identifier of the target server plugin.
+            data (str): The data to send.
+        """
+        pass
+    ```
+
+13. **PluginControlInterface.send_file**
+
+    Send a file to the specified server.
+
+    **Args:**
+    >server_id (str): The unique identifier of the target server  
+    >plugin_id (str): The unique identifier of the target server plugin  
+    >file_path (str): The directory of the file to send  
+    >save_path (str): The location to save the file.
+
+    ```python
+    def send_file(self, server_id: str, plugin_id: str, file_path: str, save_path: str):
+        """
+        Send a file to the specified server.
+
+        Args:
+            server_id (str): The unique identifier of the target server.
+            plugin_id (str): The unique identifier of the target server plugin.
+            file_path (str): The directory of the file to send.
+            save_path (str): The location to save the file.
+        """
+    ```
+
+14. **PluginControlInterface.get_server_id**
+
+    Get the server ID of the client.
+
+    **Returns:**
+    >str: Server ID
+
+    ```python
+    def get_server_id(self) -> str:
+        """
+        Get the server ID of the client.
+
+        Returns:
+            str: Server ID
+        """
+    ```
+
+15. **PluginControlInterface.get_history_packet**
+
+    Get historical data packets.
+
+    **Args:**
+    >str: Server ID
+
+    **Returns:**
+    >dict: Data packet
+
+    ```python
+    def get_history_packet(self, server_id: str = None) -> list | None:
+        """
+        Get historical data packets, no parameters are required for the client.
+
+        Args:
+            server_id (str): Server ID
+
+        Returns:
+            dict: Data packet
+        """
+    ```
+
+---
+
+### MCDR
+
+`connect_core.api.mcdr`
+
+MCDR plugin API.
+
+1. **get_plugin_control_interface**
+
+    Get the plugin control interface.
+
+    **Args:**
+    >sid (str): Server ID  
+    >enter_point (str): Entry point  
+    >mcdr (PluginServerInterface): MCDR interface
+
+    **Returns:**
+    >PluginControlInterface: Plugin control interface
+
+    ```python
+    def get_plugin_control_interface(sid: str, enter_point: str, mcdr: PluginServerInterface) -> PluginControlInterface:
+        """
+        Get the plugin control interface.
+
+        Args:
+            sid (str): Plugin ID
+            enter_point (str): Entry point
+            mcdr (PluginServerInterface): MCDR interface
+
+        Returns:
+            PluginControlInterface: Plugin control interface
+        """
+    ```
+
+---
+
+### Plugin
+
+`connect_core.api.plugin`
+
+Control plugin API.
+
+1. **unload_plugin**
+
+    Unload a plugin.
+
+    **Args:**
+    >sid (str): Server ID
+
+    ```python
+    def unload_plugin(sid: str):
+        """
+        Unload a plugin.
+
+        Args:
+            sid (str): Plugin ID
+        """
+    ```
+
+2. **reload_plugin**
+
+    Reload a plugin.
+
+    **Args:**
+    >sid (str): Server ID
+
+    ```python
+    def reload_plugin(sid: str):
+        """
+        Reload a plugin.
+
+        Args:
+            sid (str): Plugin ID
+        """
+    ```
+
+3. **get_plugins**
+
+    Get the list of plugins.
+
+    **Returns:**
+    >dict: List of plugins
+
+    ```python
+    def get_plugins() -> dict:
+        """
+        Get the list of plugins.
+
+        :return: List of plugins
+        """
+    ```
+
+---
+
+### RSA
+
+`connect_core.api.rsa`
+
+RSA encryption module.
+
+1. **rsa_encrypt**
+
+    Encrypt data using RSA.
+
+    **Args:**
+    >data (bytes): The data to encrypt.
+
+    **Returns:**
+    >bytes: Encrypted data.
+
+    **Exceptions:**
+    >InvalidToken: Raised if the password is not initialized or an initialization error occurs.
+
+    ```python
+    def aes_encrypt(data: bytes) -> bytes:
+        """
+        Encrypt data.
+
+        Args:
+            data (bytes): The data to encrypt.
+
+        Returns:
+            bytes: Encrypted data.
+
+        Exceptions:
+            InvalidToken: Raised if the password is not initialized or an initialization error occurs.
+        """
+    ```
+
+2. **aes_decrypt**
+
+    Decrypt data using RSA.
+
+    **Args:**
+    >data (bytes): The data to decrypt.
+
+    **Returns:**
+    >bytes: Decrypted data.
+
+    **Exceptions:**
+    >InvalidToken: Raised if the password is not initialized, data is empty, or decryption fails.
+
+    ```python
+    def aes_decrypt(data: bytes) -> bytes:
+        """
+        Decrypt data.
+
+        Args:
+            data (bytes): The data to decrypt.
+
+        Returns:
+            bytes: Decrypted data.
+
+        Exceptions:
+            InvalidToken: Raised if the password is not initialized, data is empty, or decryption fails.
+        """
+    ```
+
+---
+
+### Tools
+
+`connect_core.api.tools`
+
+Utility tools.
+
+1. **new_thread**
+
+    Start a new thread to run the decorated function, supporting both class methods and normal functions.
+
+    ```python
+    def new_thread(arg: Optional[Union[str, Callable]] = None):
+        """
+        Start a new thread to run the decorated function, supporting both class methods and normal functions.
+        """
+    ```
+
+2. **auto_trigger**
+
+   Starts a new thread to run the decorated function at regular intervals, supporting both class methods and regular functions.
+
+   ```python
+   def auto_trigger(interval: float, thread_name: Optional[str] = None):
+       """
+       Starts a new thread to run the decorated function at regular intervals, 
+       supporting both class methods and regular functions.
+       """
+   ```
+
+3. **restart_program**
+
+   Restarts the program by re-running the current script using the current Python interpreter.
+
+   ```python
+   def restart_program() -> None:
+       """
+       Restarts the program by re-running the current script using the current Python interpreter.
+       """
+   ```
+
+4. **check_file_exists**
+
+   Checks if a specific file exists in the directory.
+
+   **Args**:
+   > file_path (str): The file path.
+
+   **Returns**:
+   > bool: Returns True if the file exists, otherwise False.
+
+   ```python
+   def check_file_exists(file_path) -> bool:
+       """
+       Checks if a specific file exists in the directory.
+
+       Args:
+           file_path (str): The file path.
+
+       Returns:
+           bool: Returns True if the file exists, otherwise False.
+       """
+   ```
+
+5. **append_to_path**
+
+   If the given path is a directory, appends the filename to that path.
+
+   **Args**:
+   > path (str): The path to check and modify.  
+   > filename (str): The filename to append if the path is a directory.
+
+   **Returns**:
+   > str: The modified path.
+
+   ```python
+   def append_to_path(path, filename) -> str:
+       """
+       If the given path is a directory, appends the filename to that path.
+       :param path: The path to check and modify.
+       :param filename: The filename to append if the path is a directory.
+       :return: The modified path.
+       """
+   ```
+
+6. **encode_base64**
+
+   Encodes the input data in Base64.
+
+   **Args**:
+   > data (str): The byte data to encode.
+
+   **Returns**:
+   > str: The encoded string.
+
+   ```python
+   def encode_base64(data: str) -> str:
+       """
+       Encodes the input data in Base64.
+
+       Args:
+           data (str): The byte data to encode.
+       :return: The encoded string.
+       """
+   ```
+
+7. **decode_base64**
+
+   Decodes the Base64-encoded data.
+
+   **Args**:
+   > encoded_data (str): The Base64-encoded string.
+
+   **Returns**:
+   > str: The decoded byte data.
+
+   ```python
+   def decode_base64(encoded_data: str) -> str:
+       """
+       Decodes the Base64-encoded data.
+
+       Args:
+           encoded_data(str): The Base64-encoded string.
+       :return: The decoded byte data.
+       """
+   ```
+
+8. **get_all_internal_ips**
+
+   Retrieves all internal IP addresses from the network interfaces.
+
+   **Returns**:
+   > list: A list of all internal IP addresses.
+
+   ```python
+   def get_all_internal_ips() -> list:
+       """
+       Retrieves all internal IP addresses from the network interfaces.
+       :return: A list of all internal IP addresses.
+       """
+   ```
+
+9. **get_external_ip**
+
+   Retrieves the public IP address.
+
+   **Returns**:
+   > str: A public IP address.
+
+   ```python
+   def get_external_ip() -> str:
+       """
+       Retrieves the public IP address.
+       :return: A public IP address.
+       """
+   ```
