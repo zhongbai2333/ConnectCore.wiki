@@ -569,7 +569,6 @@ Controller interface module
             command (str): The name of the command.
             func (callable): The function associated with the command.
         """
-        pass
     ```
 
 12. ### **ControlInterface.remove_command**
@@ -587,7 +586,6 @@ Controller interface module
         Args:
             command (str): The name of the command.
         """
-        pass
     ```
 
 13. ### **ControlInterface.set_prompt**
@@ -605,7 +603,6 @@ Controller interface module
         Args:
             prompt (str): The content of the command-line prompt.
         """
-        pass
     ```
 
 14. ### **ControlInterface.set_completer_words**
@@ -623,7 +620,6 @@ Controller interface module
         Args:
             words (dict): The content of the autocompletion dictionary.
         """
-        pass
     ```
 
 15. ### **ControlInterface.flush_cli**
@@ -635,7 +631,6 @@ Controller interface module
         """
         Clears the command-line interface.
         """
-        pass
     ```
 
 16. ### `Class` **PluginControlInterface**
@@ -683,7 +678,6 @@ Controller interface module
             plugin_id (str): The unique identifier of the target server plugin.
             data (str): The data to send.
         """
-        pass
     ```
 
 18. ### **PluginControlInterface.send_file**
