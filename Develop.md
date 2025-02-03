@@ -552,9 +552,95 @@ Controller interface module
         """
     ```
 
-11. ### `Class` **PluginControlInterface**
+11. ### **ControlInterface.add_command**
 
-    Plugin control interface
+    Adds a command to the command-line interface.
+
+    **Args:**
+    > command (str): The name of the command.  
+    > func (callable): The function associated with the command.
+
+    ```python
+    def add_command(self, command: str, func: callable):
+        """
+        Adds a command to the command-line interface.
+
+        Args:
+            command (str): The name of the command.
+            func (callable): The function associated with the command.
+        """
+        pass
+    ```
+
+12. ### **ControlInterface.remove_command**
+
+    Removes a command from the command-line interface.
+
+    **Args:**
+    > command (str): The name of the command.
+
+    ```python
+    def remove_command(self, command: str):
+        """
+        Removes a command from the command-line interface.
+
+        Args:
+            command (str): The name of the command.
+        """
+        pass
+    ```
+
+13. ### **ControlInterface.set_prompt**
+
+    Sets the command-line prompt.
+
+    **Args:**
+    > prompt (str): The content of the command-line prompt.
+
+    ```python
+    def set_prompt(self, prompt: str):
+        """
+        Sets the command-line prompt.
+
+        Args:
+            prompt (str): The content of the command-line prompt.
+        """
+        pass
+    ```
+
+14. ### **ControlInterface.set_completer_words**
+
+    Sets the command-line autocompletion dictionary.
+
+    **Args:**
+    > words (dict): The content of the autocompletion dictionary.
+
+    ```python
+    def set_completer_words(self, words: dict):
+        """
+        Sets the command-line autocompletion dictionary.
+
+        Args:
+            words (dict): The content of the autocompletion dictionary.
+        """
+        pass
+    ```
+
+15. ### **ControlInterface.flush_cli**
+
+    Clears the command-line interface.
+
+    ```python
+    def flush_cli(self):
+        """
+        Clears the command-line interface.
+        """
+        pass
+    ```
+
+16. ### `Class` **PluginControlInterface**
+
+    The Plugin Control Interface, inherited from `CoreControlInterface`.
 
     **Args:**
     >sid (str): Plugin ID  
@@ -578,7 +664,7 @@ Controller interface module
             super().__init__()
     ```
 
-12. ### **PluginControlInterface.send_data**
+17. ### **PluginControlInterface.send_data**
 
     Send a message to the specified server.
 
@@ -600,7 +686,7 @@ Controller interface module
         pass
     ```
 
-13. ### **PluginControlInterface.send_file**
+18. ### **PluginControlInterface.send_file**
 
     Send a file to the specified server.
 
@@ -623,7 +709,7 @@ Controller interface module
         """
     ```
 
-14. ### **PluginControlInterface.get_server_id**
+19. ### **PluginControlInterface.get_server_id**
 
     Get the server ID of the client.
 
@@ -640,7 +726,7 @@ Controller interface module
         """
     ```
 
-15. ### **PluginControlInterface.get_history_packet**
+20. ### **PluginControlInterface.get_history_packet**
 
     Get historical data packets.
 
