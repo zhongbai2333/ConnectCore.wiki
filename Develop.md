@@ -552,96 +552,130 @@ Controller interface module
         """
     ```
 
-11. ### **ControlInterface.add_command**
+11. ### **ControlInterface.get_server_list**
 
-    Adds a command to the command-line interface.
+    Get the server list.
+
+    **Returns:**
+    >list: Server list.
+
+    ```python
+    def get_server_list(self) -> list:
+        """
+        Get the server list.
+        
+        Returns:
+            list: Server list.
+        """
+    ```
+
+12. ### **ControlInterface.get_server_id**
+
+    Get the server ID of the client.
+
+    **Returns:**
+    >str: Server ID.
+
+    ```python
+    def get_server_id(self) -> str:
+        """
+        Get the server ID from the client.
+
+        Returns:
+            str: Server ID.
+        """
+    ```
+
+13. ### **ControlInterface.add_command**
+
+    Add a command to the command line interface.
 
     **Args:**
-    > command (str): The name of the command.  
-    > func (callable): The function associated with the command.
+    >command (str): Command name.  
+    >func (callable): Function corresponding to the command.
 
     ```python
     def add_command(self, command: str, func: callable):
         """
-        Adds a command to the command-line interface.
+        Add a command to the command line interface.
 
         Args:
-            command (str): The name of the command.
-            func (callable): The function associated with the command.
+            command (str): Command name.
+            func (callable): Function corresponding to the command.
         """
     ```
 
-12. ### **ControlInterface.remove_command**
+14. ### **ControlInterface.remove_command**
 
-    Removes a command from the command-line interface.
+    Remove a command from the command line interface.
 
     **Args:**
-    > command (str): The name of the command.
+    >command (str): Command name.
 
     ```python
     def remove_command(self, command: str):
         """
-        Removes a command from the command-line interface.
+        Remove a command from the command line interface.
 
         Args:
-            command (str): The name of the command.
+            command (str): Command name.
         """
     ```
 
-13. ### **ControlInterface.set_prompt**
+15. ### **ControlInterface.set_prompt**
 
-    Sets the command-line prompt.
+    Set the command line prompt.
 
     **Args:**
-    > prompt (str): The content of the command-line prompt.
+    >prompt (str): Content of the command line prompt.
 
     ```python
     def set_prompt(self, prompt: str):
         """
-        Sets the command-line prompt.
+        Set the command line prompt.
 
         Args:
-            prompt (str): The content of the command-line prompt.
+            prompt (str): Content of the command line prompt.
         """
     ```
 
-14. ### **ControlInterface.set_completer_words**
+16. ### **ControlInterface.set_completer_words**
 
-    Sets the command-line autocompletion dictionary.
+    Set the command line autocompletion dictionary.
 
     **Args:**
-    > words (dict): The content of the autocompletion dictionary.
+    >words (dict): Command line autocompletion dictionary content.
 
     ```python
     def set_completer_words(self, words: dict):
         """
-        Sets the command-line autocompletion dictionary.
+        Set the command line autocompletion dictionary.
 
         Args:
-            words (dict): The content of the autocompletion dictionary.
+            words (dict): Command line autocompletion dictionary content.
         """
     ```
 
-15. ### **ControlInterface.flush_cli**
+17. ### **ControlInterface.flush_cli**
 
-    Clears the command-line interface.
+    Clear the command line interface.
 
     ```python
     def flush_cli(self):
         """
-        Clears the command-line interface.
+        Clear the command line interface.
         """
     ```
 
-16. ### `Class` **PluginControlInterface**
+18. ### `Class` **PluginControlInterface**
 
-    The Plugin Control Interface, inherited from `CoreControlInterface`.
+    Plugin control interface, inheriting from `CoreControlInterface`.
 
     **Args:**
     >sid (str): Plugin ID  
-    >sinfo (dict): Plugin Info  
-    >self_path (str): The path to the plugin  
-    >config_path (str): The configuration file path
+    >sinfo (dict): Plugin information  
+    >self_path (str): Path of the plugin  
+    >config_path (str): Configuration file path
 
     ```python
     class PluginControlInterface(CoreControlInterface):
@@ -651,22 +685,22 @@ Controller interface module
 
             Args:
                 sid (str): Plugin ID
-                sinfo (dict): Plugin Info
-                self_path (str): The path to the plugin
-                config_path (str): The configuration file path
+                sinfo (dict): Plugin information
+                self_path (str): Path of the plugin
+                config_path (str): Configuration file path
             """
             # Import
             super().__init__()
     ```
 
-17. ### **PluginControlInterface.send_data**
+19. ### **PluginControlInterface.send_data**
 
     Send a message to the specified server.
 
     **Args:**
-    >server_id (str): The unique identifier of the target server  
-    >plugin_id (str): The unique identifier of the target server plugin  
-    >data (str): The data to send.
+    >server_id (str): Unique identifier for the target server.  
+    >plugin_id (str): Unique identifier for the plugin on the target server.  
+    >data (str): Data to be sent.
 
     ```python
     def send_data(self, server_id: str, plugin_id: str, data: dict):
@@ -674,55 +708,40 @@ Controller interface module
         Send a message to the specified server.
 
         Args:
-            server_id (str): The unique identifier of the target server.
-            plugin_id (str): The unique identifier of the target server plugin.
-            data (str): The data to send.
+            server_id (str): Unique identifier for the target server.
+            plugin_id (str): Unique identifier for the plugin on the target server.
+            data (str): Data to be sent.
         """
     ```
 
-18. ### **PluginControlInterface.send_file**
+20. ### **PluginControlInterface.send_file**
 
     Send a file to the specified server.
 
     **Args:**
-    >server_id (str): The unique identifier of the target server  
-    >plugin_id (str): The unique identifier of the target server plugin  
-    >file_path (str): The directory of the file to send  
-    >save_path (str): The location to save the file.
+    >server_id (str): Unique identifier for the target server.  
+    >plugin_id (str): Unique identifier for the plugin on the target server.  
+    >file_path (str): Directory of the file to be sent.  
+    >save_path (str): Destination path to save the file.
 
     ```python
-    def send_file(self, server_id: str, plugin_id: str, file_path: str, save_path: str):
+    def send_file(
+        self, server_id: str, plugin_id: str, file_path: str, save_path: str
+    ):
         """
         Send a file to the specified server.
 
         Args:
-            server_id (str): The unique identifier of the target server.
-            plugin_id (str): The unique identifier of the target server plugin.
-            file_path (str): The directory of the file to send.
-            save_path (str): The location to save the file.
+            server_id (str): Unique identifier for the target server.
+            plugin_id (str): Unique identifier for the plugin on the target server.
+            file_path (str): Directory of the file to be sent.
+            save_path (str): Destination path to save the file.
         """
     ```
 
-19. ### **PluginControlInterface.get_server_id**
+21. ### **PluginControlInterface.get_history_packet**
 
-    Get the server ID of the client.
-
-    **Returns:**
-    >str: Server ID
-
-    ```python
-    def get_server_id(self) -> str:
-        """
-        Get the server ID of the client.
-
-        Returns:
-            str: Server ID
-        """
-    ```
-
-20. ### **PluginControlInterface.get_history_packet**
-
-    Get historical data packets.
+    Get the history data packet.
 
     **Args:**
     >str: Server ID
@@ -733,7 +752,7 @@ Controller interface module
     ```python
     def get_history_packet(self, server_id: str = None) -> list | None:
         """
-        Get historical data packets, no parameters are required for the client.
+        Get the history data packet. No parameters needed from the client.
 
         Args:
             server_id (str): Server ID
