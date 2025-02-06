@@ -305,9 +305,9 @@ Controller interface module
     Retrieves the configuration file. If the configuration file does not exist or is empty, it will not be written to the configuration file. Please use `save_config` to initialize.
 
     **Args:**
-    > config_path (str): The directory of the configuration file, defaults to the plugin or server's default config path.  
     > key (str): The name of the configuration item, defaults to "all", which means reading all configuration items.  
     > default (any): The default value, which will be returned and written to the configuration file if the configuration item does not exist.
+    > config_path (str): The directory of the configuration file, defaults to the plugin or server's default config path.  
 
     **Returns:**
     > dict: The configuration file in the form of a dictionary.
@@ -318,9 +318,9 @@ Controller interface module
         Retrieves the configuration file. If the configuration file does not exist or is empty, it will not be written to the configuration file. Please use `save_config` to initialize.
 
         Args:
-            config_path (str): The directory of the configuration file, defaults to the plugin or server's default config path.
             key (str): The name of the configuration item, defaults to "all", which means reading all configuration items.
             default (any): The default value, which will be returned and written to the configuration file if the configuration item does not exist.
+            config_path (str): The directory of the configuration file, defaults to the plugin or server's default config path.
 
         Returns:
             dict: The configuration file in the form of a dictionary.
