@@ -620,6 +620,11 @@ Controller interface module
             """
             # Import
             super().__init__()
+
+            self.sid = sid
+            self.self_path = self_path
+            self.config_path = config_path
+            self.mcdr = mcdr
     ```
 
 19. ### **PluginControlInterface.send_data**
