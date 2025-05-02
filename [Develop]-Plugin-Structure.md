@@ -74,28 +74,28 @@ In Standalone Mode, **ConnectCore** reads the `connectcore.plugin.json` file ins
 
 3. ### **new_connect**
 
-    Called when a new child server connects, and a list of child servers is passed in.
+    Called when a new child server connects, and a ID of child servers is passed in.
 
     **Args:**
-    > `server_list`: A list of child servers, each containing a server ID.
+    > `server_id`: A ID of child servers
 
     ```python
-    def new_connect(server_list):
+    def new_connect(server_id):
         """New connection"""
-        _control_interface.info(server_list)
+        _control_interface.info(server_id)
     ```
 
 4. ### **del_connect**
 
-    Called when a child server disconnects, and a list of child servers is passed in.
+    Called when a child server disconnects, and a ID of child servers is passed in.
 
     **Args:**
-    > `server_list`: A list of child servers, each containing a server ID.
+    > `server_id`: A ID of child servers.
 
     ```python
-    def del_connect(server_list):
+    def del_connect(server_id):
         """Connection lost"""
-        _control_interface.info(server_list)
+        _control_interface.info(server_id)
     ```
 
 5. ### **connected**
