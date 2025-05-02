@@ -634,7 +634,7 @@ Controller interface module
     **Args:**
     >server_id (str): Unique identifier for the target server.  
     >plugin_id (str): Unique identifier for the plugin on the target server.  
-    >data (str): Data to be sent.
+    >data (dict): Data to be sent.
 
     ```python
     def send_data(self, server_id: str, plugin_id: str, data: dict):
@@ -644,7 +644,7 @@ Controller interface module
         Args:
             server_id (str): Unique identifier for the target server.
             plugin_id (str): Unique identifier for the plugin on the target server.
-            data (str): Data to be sent.
+            data (dict): Data to be sent.
         """
     ```
 
