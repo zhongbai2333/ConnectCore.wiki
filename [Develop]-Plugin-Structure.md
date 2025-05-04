@@ -98,7 +98,23 @@ In Standalone Mode, **ConnectCore** reads the `connectcore.plugin.json` file ins
         _control_interface.info(server_id)
     ```
 
-5. ### **connected**
+5. ### **websockets_started**
+
+    WebSocket started/connected successfully.
+    On the server side, indicates startup succeeded.
+    On the client side, indicates connection succeeded.
+
+    ```python
+    def websockets_started():
+        """
+        WebSocket started/connected successfully.
+        On the server side, indicates startup succeeded.
+        On the client side, indicates connection succeeded.
+        """
+        _control_interface.info("Websockets Started!")
+    ```
+
+6. ### **connected**
 
     Called when a child server successfully connects to the main server, with no arguments.
 
@@ -108,7 +124,7 @@ In Standalone Mode, **ConnectCore** reads the `connectcore.plugin.json` file ins
         _control_interface.info("Connected!")
     ```
 
-6. ### **disconnected**
+7. ### **disconnected**
 
     Called when a child server disconnects from the main server, with no arguments.
 
@@ -118,7 +134,7 @@ In Standalone Mode, **ConnectCore** reads the `connectcore.plugin.json` file ins
         _control_interface.info("Disconnected!")
     ```
 
-7. ### **recv_data**
+8. ### **recv_data**
 
     Called when data is received from a child server, with the server ID and data packet passed in.
 
@@ -132,7 +148,7 @@ In Standalone Mode, **ConnectCore** reads the `connectcore.plugin.json` file ins
         _control_interface.info(data)
     ```
 
-8. ### **recv_file**
+9. ### **recv_file**
 
     Called when a file is received from a child server, with the server ID and file save path passed in.
 
@@ -279,7 +295,23 @@ In **MCDR** mode, **ConnectCore** operates as a prerequisite plugin, so there's 
         _control_interface.info("Disconnected!")
     ```
 
-5. ### **recv_data**
+5. ### **websockets_started**
+
+    WebSocket started/connected successfully.
+    On the server side, indicates startup succeeded.
+    On the client side, indicates connection succeeded.
+
+    ```python
+    def websockets_started():
+        """
+        WebSocket started/connected successfully.
+        On the server side, indicates startup succeeded.
+        On the client side, indicates connection succeeded.
+        """
+        _control_interface.info("Websockets Started!")
+    ```
+
+6. ### **recv_data**
 
     This is called when data is received from a subserver, passing the subserver ID and data packet.
 
@@ -293,7 +325,7 @@ In **MCDR** mode, **ConnectCore** operates as a prerequisite plugin, so there's 
         _control_interface.info(data)
     ```
 
-6. ### **recv_file**
+7. ### **recv_file**
 
     This is called when a file is received from a subserver, passing the subserver ID and file save path.
 
