@@ -59,6 +59,145 @@ Server-side key-related interfaces
     """
     ```
 
+## Config
+
+`connect_core.api.config`
+
+Code related to configuration file generation
+
+1. ### **Exception** `ConfigError`
+
+   Base exception class for configuration-related errors
+
+   ```python
+   class ConfigError(Exception):
+       """Base exception class for configuration-related errors"""
+   ```
+
+2. ### **Exception** `ConfigTypeError`
+
+   Exception raised when a configuration field has the wrong type
+
+   ```python
+   class ConfigTypeError(ConfigError):
+       """Configuration type error"""
+   ```
+
+3. ### **Exception** `ConfigValidationError`
+
+   Exception raised when configuration validation fails
+
+   ```python
+   class ConfigValidationError(ConfigError):
+       """Configuration validation error"""
+   ```
+
+4. ### **Class** `Field`
+
+   Descriptor for a configuration field
+
+   ```python
+   class Field:
+       """Descriptor for a configuration field"""
+
+       def __init__(self, default: Any, description: str = ""):
+           self.default = default
+           self.description = description
+   ```
+
+5. ### **Class** `BaseConfig`
+
+   Main base class for configuration files
+
+   **Args:**
+
+   > config\_path (str): Directory or path where the configuration file is stored
+
+   ```python
+   class BaseConfig(metaclass=BaseConfigMeta):
+       __config_path__: str = "config.yml"  # Class-level default path
+
+       def __init__(self, config_path: str = None, **kwargs):
+           """
+           Initialize the object and store the path
+
+           Args:
+               config_path (str): Path to the configuration file; defaults to "config.yml"
+           """
+           ...
+   ```
+
+6. ### **BaseConfig.load**
+
+   Load a configuration file
+
+   **Args:**
+
+   > config\_path (str): Path to the configuration file; defaults to the class’s `__config_path__`
+
+   ```python
+   @classmethod
+   def load(cls: Type[T], config_path: str = None) -> T:
+       """
+       Load configuration from YAML; if any fields are missing, auto-fill them
+       and write back to the file
+
+       Args:
+           config_path (str): Path to the configuration file; defaults to the class’s
+                              internal `__config_path__`
+       """
+       ...
+   ```
+
+7. ### **BaseConfig.save**
+
+   Save the configuration file
+
+   **Args:**
+
+   > config\_path (str): Path to save the configuration file; defaults to the class’s `__config_path__`
+
+   ```python
+   def save(self, config_path: str = None):
+       """
+       Save configuration as annotated YAML
+
+       Args:
+           config_path (str): Path to save the configuration file; defaults to the class’s
+                              internal `__config_path__`
+       """
+       ...
+   ```
+
+8. ### **BaseConfig.update**
+
+   Update multiple configuration items at once
+
+   **Args:**
+
+   > \*\*kwargs: Configuration items to update
+
+   ```python
+   def update(self, **kwargs):
+       """
+       Batch update configuration
+
+       Args:
+           kwargs: Configuration items to update
+       """
+       ...
+   ```
+
+9. ### **BaseConfig.print\_config**
+
+   Print all current configuration items
+
+   ```python
+   def print_config(self):
+       """Print the current configuration"""
+       ...
+   ```
+
 ## Data Packet
 
 `connect_core.api.data_packet`
